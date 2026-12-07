@@ -1,8 +1,9 @@
 plugins {
     java
     idea
-    kotlin("jvm") version "1.9.0" // To fix broken Gradle + syntax
-    id("com.gtnewhorizons.retrofuturagradle") version "1.3.16"
+    eclipse
+    kotlin("jvm") version "1.9.0"
+    id("com.gtnewhorizons.retrofuturagradle") version "1.4.9"
 }
 
 java.toolchain.languageVersion.set(JavaLanguageVersion.of(8))
@@ -119,7 +120,7 @@ dependencies {
     compileOnly(rfg.deobf("cofh:ThermalExpansion:1.12.2-5.5.4.43:universal"))
     compileOnly(rfg.deobf("cofh:RedstoneFlux:1.12-2.1.0.7:universal"))
     compileOnly(rfg.deobf("codechicken:CodeChickenLib:1.12.2-3.2.3.358:universal"))
-    implementation(rfg.deobf("mcjty.theoneprobe:TheOneProbe-1.12:1.12-1.4.28-17"))
+    curseMaven("theoneprobe", 245211, 2667280, runtime = true)
     curseMaven("oe", 840576, 4670168, runtime = true)
 }
 
